@@ -1,0 +1,53 @@
+[Header]
+Name	Test
+Description	Test all SmartScript Parsing/Validation Functions
+
+[Arguments]
+ReadOnlyParam=1
+^WriteOnlyParam=2
+*ReadWriteParam=3
+
+[Variables]
+TestVariable1
+TestVariable2
+TestVariable3
+
+[Steps]
+ON ERROR EXIT
+ON TIMEOUT Cleanup
+ON MISSINGVALUE CONTINUE
+ON InvalidExceptionName InvalidExceptionAction
+
+MissssspelledLabel:
+	SET %MissingVariable% = 123
+	GOTO MissingLabel
+	IF %TestVariable1% > %TestVariable2% ItWorked
+
+TAG ItWorked
+	This should send a SmartCOM Message with a 0 right here: %WriteOnlyParam% 
+	GOTO StillWorking
+
+StillWorking:
+	ReadFromUnkown %Unknown%
+	WriteToReadOnly %>ReadOnlyParam%
+	// Comment 1
+	' Comment 2
+	#1 IntegerPreDelay
+	#1.111 FloatPreDelay
+	IntTimeout @2
+	FloatTimeout @2.222
+
+	CALL MissingScriptWithNoArguments
+	CALL MissingScriptWithArguments 1 2.0 "3" %ReadOnlyParam% %>WriteOnlyParam% %>ReadWriteParam%
+
+TAG TagWithAColon:
+TAG Cleanup
+	set %TestVariable1% "ALOHA"
+	set %TestVariableNotInVariablesList% " by "
+	set %TestVariable2% "S5"
+	set %TestVariable3% "Solutions"
+	
+	return %TestVariable1% %TestVariable2% %TestVariable3%
+
+ShouldNeverGetHere:
+	eXiT

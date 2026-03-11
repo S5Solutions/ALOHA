@@ -1,0 +1,16 @@
+[Header]
+Name	Test Constants
+Description	Test the system constants
+
+[Steps]
+:GUI:POPUP "OK Dialog" "my message" MB_OK
+TAG GetResult1
+Wait 1 s
+if System.sDlgResult != IDOK GetResult1
+'comment
+if System.sDlgResult = IDCANCEL GetResult2
+if System.sDlgResult = IDYES GetResult3
+if System.sDlgResult = IDNO GetResult4
+if System.sDlgResult = ID GetResult4
+
+TAG Done

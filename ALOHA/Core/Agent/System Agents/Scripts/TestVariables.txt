@@ -1,0 +1,16 @@
+[Header]
+Name	Test Variables
+Description	Test variable functions
+
+[Steps]
+CONST iMyValue1 5
+CONST iMyValue2 3
+ADD iMyValue1 iMyValue2
+Wait iMyValue1
+SUB iMyValue1 4
+Wait iMyValue1
+SET iMyValue2 iMyValue1
+Wait iMyValue2
+CONST fMyValue 1.2
+Wait fMyValue
+END

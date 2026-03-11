@@ -1,0 +1,11 @@
+VI description
+Sets the Version Information for the Agent.
+
+This information is not used internally to ALOHA, but is only present to assist the develpment team in tracking changes and revision history when no better system exists.
+
+
+Help Tag
+HTML/vi_<name>.html
+
+Help Path
+C:\Program Files\National Instruments\LabVIEW 2012\help\S5\ALOHA\Help\ALOHA.chm

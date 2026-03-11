@@ -1,0 +1,17 @@
+[Header]
+Name	Test Variables #2
+Description	Test variable functions
+
+[Steps]
+' Set some values
+SET iSlowValve 10
+SET iFastValve 20
+ADD iSlowValve 1
+ADD iFastValve 2
+SUB iSlowValve 1
+SUB iFastValve 1
+SUB iFastValve 1
+' Set everything back to default
+SET iSlowValve 5
+SET iFastValve 1
+END

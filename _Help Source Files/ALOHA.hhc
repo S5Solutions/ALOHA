@@ -1,0 +1,191 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<meta name="GENERATOR" content="Microsoft&reg; HTML Help Workshop 4.1">
+<!-- Sitemap 1.0 -->
+</HEAD>
+<BODY>
+   <OBJECT type="text/site properties">
+     <param name="Window Styles" value="0x800025">
+     <param name="comment" value="title:Online Help">
+     <param name="comment" value="base:index.htm">
+   </OBJECT>
+   <UL>
+      <LI><OBJECT type="text/sitemap">
+            <param name="Name" value="ALOHA">
+            <param name="Local" value="HTML/Contents_ALOHA_About_ALOHA.html">
+          </OBJECT>
+      <UL>
+         <LI><OBJECT type="text/sitemap">
+               <param name="Name" value="ALOHA Getting Started">
+               <param name="Local" value="HTML/Contents_ALOHA_Getting_Started.html">
+             </OBJECT>
+         <LI><OBJECT type="text/sitemap">
+               <param name="Name" value="About ALOHA">
+               <param name="Local" value="HTML/Contents_ALOHA_About_ALOHA.html">
+             </OBJECT>
+         <LI><OBJECT type="text/sitemap">
+               <param name="Name" value="SmartCOM">
+               <param name="Local" value="HTML/Contents_ALOHA_SmartCOM.html">
+             </OBJECT>
+         <LI><OBJECT type="text/sitemap">
+               <param name="Name" value="Application">
+               <param name="Local" value="HTML/Contents_ALOHA_Application.html">
+             </OBJECT>
+         <UL>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Application_Create VI">
+                  <param name="Local" value="HTML/vi_Application_Create.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Application_Destroy VI">
+                  <param name="Local" value="HTML/vi_Application_Destroy.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Application_GetAppFolder VI">
+                  <param name="Local" value="HTML/vi_Application_GetAppFolder.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Application_GetCommandLineArguments VI">
+                  <param name="Local" value="HTML/vi_Application_GetCommandLineArguments.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Application_GetLoggedErrors VI">
+                  <param name="Local" value="HTML/vi_Application_GetLoggedErrors.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Application_GetName VI">
+                  <param name="Local" value="HTML/vi_Application_GetName.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Application_GetTopLevelPath VI">
+                  <param name="Local" value="HTML/vi_Application_GetTopLevelPath.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Application_LogError VI">
+                  <param name="Local" value="HTML/vi_Application_LogError.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Application_ShowConsole VI">
+                  <param name="Local" value="HTML/vi_Application_ShowConsole.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Application_ShowObjectBrowser VI">
+                  <param name="Local" value="HTML/vi_Application_ShowObjectBrowser.html">
+                </OBJECT>
+         </UL>
+         <LI><OBJECT type="text/sitemap">
+               <param name="Name" value="Agent">
+               <param name="Local" value="HTML/Contents_ALOHA_Agent.html">
+             </OBJECT>
+         <UL>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="GUI">
+                </OBJECT>
+            <UL>
+               <LI><OBJECT type="text/sitemap">
+                     <param name="Name" value="Agent_BackgroundTransparent VI">
+                     <param name="Local" value="HTML/vi_Agent_BackgroundTransparent.html">
+                   </OBJECT>
+               <LI><OBJECT type="text/sitemap">
+                     <param name="Name" value="Agent_ConvertBoundsToDimensions VI">
+                     <param name="Local" value="HTML/vi_Agent_ConvertBoundsToDimensions.html">
+                   </OBJECT>
+               <LI><OBJECT type="text/sitemap">
+                     <param name="Name" value="Agent_GetDimensions VI">
+                     <param name="Local" value="HTML/vi_Agent_GetDimensions.html">
+                   </OBJECT>
+               <LI><OBJECT type="text/sitemap">
+                     <param name="Name" value="Agent_GetFloating VI">
+                     <param name="Local" value="HTML/vi_Agent_GetFloating.html">
+                   </OBJECT>
+               <LI><OBJECT type="text/sitemap">
+                     <param name="Name" value="Agent_GetFPColor VI">
+                     <param name="Local" value="HTML/vi_Agent_GetFPColor.html">
+                   </OBJECT>
+               <LI><OBJECT type="text/sitemap">
+                     <param name="Name" value="Agent_GetTransparent VI">
+                     <param name="Local" value="HTML/vi_Agent_GetTransparent.html">
+                   </OBJECT>
+               <LI><OBJECT type="text/sitemap">
+                     <param name="Name" value="Agent_GetVisible VI">
+                     <param name="Local" value="HTML/vi_Agent_GetVisible.html">
+                   </OBJECT>
+               <LI><OBJECT type="text/sitemap">
+                     <param name="Name" value="Agent_Insert VI">
+                     <param name="Local" value="HTML/vi_Agent_Insert.html">
+                   </OBJECT>
+               <LI><OBJECT type="text/sitemap">
+                     <param name="Name" value="Agent_Move VI">
+                     <param name="Local" value="HTML/vi_Agent_Move.html">
+                   </OBJECT>
+               <LI><OBJECT type="text/sitemap">
+                     <param name="Name" value="Agent_Remove VI">
+                     <param name="Local" value="HTML/vi_Agent_Remove.html">
+                   </OBJECT>
+               <LI><OBJECT type="text/sitemap">
+                     <param name="Name" value="Agent_SetDimensions VI">
+                     <param name="Local" value="HTML/vi_Agent_SetDimensions.html">
+                   </OBJECT>
+               <LI><OBJECT type="text/sitemap">
+                     <param name="Name" value="Agent_SetFPColor VI">
+                     <param name="Local" value="HTML/vi_Agent_SetFPColor.html">
+                   </OBJECT>
+               <LI><OBJECT type="text/sitemap">
+                     <param name="Name" value="Agent_Show VI">
+                     <param name="Local" value="HTML/vi_Agent_Show.html">
+                   </OBJECT>
+            </UL>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Agent_GetInfo VI">
+                  <param name="Local" value="HTML/vi_Agent_GetInfo.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Agent_GetName VI">
+                  <param name="Local" value="HTML/vi_Agent_GetName.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Agent_GetNames VI">
+                  <param name="Local" value="HTML/vi_Agent_GetNames.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Agent_GetPersonalDataFolder VI">
+                  <param name="Local" value="HTML/vi_Agent_GetPersonalDataFolder.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Agent_GetVersionInfo VI">
+                  <param name="Local" value="HTML/vi_Agent_GetVersionInfo.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Agent_LogError VI">
+                  <param name="Local" value="HTML/vi_Agent_LogError.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Agent_ReceiveMessage VI">
+                  <param name="Local" value="HTML/vi_Agent_ReceiveMessage.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Agent_SendMessage VI">
+                  <param name="Local" value="HTML/vi_Agent_SendMessage.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Agent_SendResponseMessage VI">
+                  <param name="Local" value="HTML/vi_Agent_SendResponseMessage.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Agent_SendSelfMessage VI">
+                  <param name="Local" value="HTML/vi_Agent_SendSelfMessage.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Agent_SetVersionInfo VI">
+                  <param name="Local" value="HTML/vi_Agent_SetVersionInfo.html">
+                </OBJECT>
+            <LI><OBJECT type="text/sitemap">
+                  <param name="Name" value="Agent_Startup VI">
+                  <param name="Local" value="HTML/vi_Agent_Startup.html">
+                </OBJECT>
+         </UL>
+      </UL>
+   </UL>
+</BODY>
+</HTML>

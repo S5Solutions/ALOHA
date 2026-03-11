@@ -1,0 +1,10 @@
+[Header]
+Name	Test Script
+Description	Wait for a specific message
+
+[Steps]
+Script.WaitFor "MyMsg1"
+WaitFor "MyMsg2 With Parameters 42"
+Prompt "Test Complete" "Test Program Complete"
+
+

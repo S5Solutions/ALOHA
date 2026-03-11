@@ -1,0 +1,29 @@
+[Header]
+Name	Wait On Pressure Test
+Description	Wait for pressure threshold
+
+[Variables]
+fPressTHold
+fPressure1
+iSeconds 
+iEndTime 
+
+[Steps]
+CONST fPressTHold 10
+:GUI:STATUS "Wait for pressure"
+:GUI:SHOW Screen_LoadO-16
+'
+TAG WAIT_PRESSURE
+:GUI:STATUS "Wait for pressure..."
+IF fPressure1 < fPressTHold WAIT_PRESSURE // this is a comment
+Prompt "Got it!" "Got to pressure"
+'
+SET iEndTime iSeconds
+ADD iEndTime 30
+:GUI:STATUS "Wait for 30 seconds"
+:GUI:SHOW Screen_Deliver
+TAG WAIT_TIME
+IF iSeconds < iEndTime WAIT_TIME
+Prompt "Timeout" "Time has expired"
+TAG DONE
+Prompt "End" "Script complete"

@@ -1,0 +1,2 @@
+	The files in the MATRIX\Support folder are shared by more than one class, i.e.: the "Format SmartCOM Message.vi" and "Parse SmartCOM Message.vi" files are used by ALL classes to ensure that messages are placed on the transmit queues in such a way as they can be parsed off the recieve queues into an expected format, by any object class.
+	If there is a .VI used by all Classes and all Utility Classes it should go in this folder.

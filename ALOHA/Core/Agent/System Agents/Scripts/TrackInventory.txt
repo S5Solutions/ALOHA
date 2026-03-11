@@ -1,0 +1,11 @@
+[Header]
+Name	Test Tracking Inventory
+Description	Test inventory tracking
+
+[Steps]
+'Run a test
+SUB fVolumeInReservoirO18 fVolumePerFill
+ADD fVolumeInReservoirO16 fVolumePerFill
+:DATA:SAVEUSERVARS
+END
+

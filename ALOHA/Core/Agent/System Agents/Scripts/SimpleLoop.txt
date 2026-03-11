@@ -1,0 +1,15 @@
+[Header]
+Name	Simple Loop Test
+Description	Loop forever
+
+[Steps]
+Prompt "Step" "Step 1"
+:GUI:SHOW Screen_LoadO-16
+TAG START
+Prompt "Step" "Step 2"
+:GUI:SHOW Screen_RunTarget
+GOTO START
+Prompt "Step" "Step 4 - should never get here."
+:GUI:SHOW Information
+Prompt "End" "Script complete"
+:GUI:SHOW Screen_Deliver

@@ -1,0 +1,23 @@
+[Header]
+Name	Conditional Branch Test
+Description	Demonstrate conditional branching
+
+[Steps]
+CONST fResLowTHold 10
+:GUI:STATUS "Start of program"
+:GUI:SHOW Screen_LoadO-16
+TAG TAG1
+:GUI:STATUS "At TAG1"
+IF 1 = 2 TAG1
+:GUI:STATUS "Fall thru step 1"
+'
+TAG CHECKRESERVOIR
+IF fVolumeInReservoir < fResLowTHold WARNLOW
+:GUI:STATUS "Fall thru step 2"
+SUB fVolumeInReservoir fVolumePerFill
+GOTO CHECKRESERVOIR
+'
+TAG WARNLOW
+Prompt "Warning" "Reservoir is low"
+TAG DONE
+Prompt "End" "Script complete"

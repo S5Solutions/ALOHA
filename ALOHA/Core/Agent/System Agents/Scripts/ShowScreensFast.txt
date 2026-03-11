@@ -1,0 +1,13 @@
+:GUI:SHOW ManualControl Information UserManager
+:GUI:SHOW UserManager Information ManualControl
+:GUI:SHOW Information ManualControl UserManager
+:GUI:SHOW ManualControl Information UserManager
+:GUI:SHOW UserManager Information ManualControl
+:GUI:SHOW Information ManualControl UserManager
+:GUI:SHOW ManualControl Information UserManager
+:GUI:SHOW UserManager Information ManualControl
+:GUI:SHOW Information ManualControl UserManager
+:GUI:SHOW ManualControl Information UserManager
+:GUI:SHOW UserManager Information ManualControl
+:GUI:SHOW Information ManualControl UserManager
+:SCRIPT:STOP

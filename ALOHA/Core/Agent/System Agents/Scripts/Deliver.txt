@@ -1,0 +1,21 @@
+[Header]
+Name	Deliver
+Description	Deliver the product
+
+[Steps]
+' Switch to the Run Target view
+:GUI:SHOW Screen_Deliver
+
+'Wait 1
+':GUI:SHOW Information  
+'Wait 1 second
+':GUI:SHOW ManualControl  
+'Wait 0.5 sec
+':GUI:SHOW Information  
+'Wait 2 s
+':GUI:SHOW ManualControl  
+'Wait 100 ms
+' Log out
+':USER:LOGOUT
+':GUI:POPUP "Test Complete" "Test Program Complete"
+

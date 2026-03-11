@@ -1,0 +1,16 @@
+[Header]
+Name	User Step
+Description	Test prompt dialogs
+
+[Steps]
+' Switch to the Run Target view
+Prompt "Step" "Step 1"
+:GUI:SHOW Screen_LoadO-16
+Prompt "Step" "Step 2"
+:GUI:SHOW Screen_RunTarget
+Prompt "Step" "Step 3"
+:GUI:SHOW Screen_LoadO-18
+Prompt "Step" "Step 4"
+:GUI:SHOW Information
+Prompt "End" "Script complete"
+:GUI:SHOW Screen_Deliver

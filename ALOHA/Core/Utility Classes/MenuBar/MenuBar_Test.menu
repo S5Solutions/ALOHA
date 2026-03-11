@@ -1,0 +1,25 @@
+[System]
+Parent=
+Name=_System
+Tag=
+RequiredAccessLevel=9
+Shortcut=
+[System.Exit]
+Parent=_System
+Name=E_xit
+Tag=System.Close
+RequiredAccessLevel=9
+Shortcut=^X
+
+[Tools]
+Parent=
+Name=_Tools
+Tag=
+RequiredAccessLevel=9
+Shortcut=
+[System.OB]
+Parent=_Tools
+Name=Browser
+Tag=OB.Visible True
+RequiredAccessLevel=0
+Shortcut=Shift+Ctrl+B

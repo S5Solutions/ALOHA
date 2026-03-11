@@ -1,0 +1,22 @@
+[Header]
+Name	Run Target
+Description	Run the target PET cycle
+
+[Steps]
+'Switch to the Run Target view and menu
+:MENUBAR:LOAD runmenu.ini
+:GUI:SHOW Screen_RunTarget
+Wait 1
+':GUI:SHOW Information  
+'Wait 1 second
+':GUI:SHOW ManualControl  
+'Wait 0.5 sec
+':GUI:SHOW Information  
+'Wait 2 s
+':GUI:SHOW ManualControl  
+'Wait 100 ms
+' Log out
+':USER:LOGOUT
+':GUI:POPUP "Test Complete" "Test Program Complete"
+:MENUBAR:LOAD home.ini
+

@@ -1,0 +1,120 @@
+
+
+
+
+
+
+
+
+
+
+
+
+[OPTIONS]
+Binary TOC=No
+Binary Index=Yes
+Compiled File=ALOHA.chm
+Contents File=ALOHA.hhc
+Index File=ALOHA.hhk
+Default Window=main
+Default Topic=HTML\Contents_ALOHA_Getting_Started.html
+Default Font=
+Full-text search=Yes
+Auto Index=Yes
+Language=
+Title=ALOHA Help
+Create CHI file=No
+Compatibility=1.1 or later
+Error log file=_errorlog.txt
+Full text search stop list file=
+Display compile progress=Yes
+Display compile notes=Yes
+
+[WINDOWS]
+main="ALOHA Help","ALOHA.hhc","ALOHA.hhk","HTML\Contents_ALOHA_Getting_Started.html","HTML\Contents_ALOHA_Getting_Started.html",,,,,0x6B520,222,0x1046,[10,10,640,450],0xB0000,,,,,,0
+
+[FILES]
+HTML\Contents_ALOHA_About_ALOHA.html
+HTML\Contents_ALOHA_Agent.html
+HTML\Contents_ALOHA_Application.html
+HTML\Contents_ALOHA_Getting_Started.html
+HTML\Contents_ALOHA_SmartCOM.html
+HTML\vi_Agent_BackgroundTransparent.html
+HTML\vi_Agent_ConvertBoundsToDimensions.html
+HTML\vi_Agent_GetDimensions.html
+HTML\vi_Agent_GetFloating.html
+HTML\vi_Agent_GetFPColor.html
+HTML\vi_Agent_GetInfo.html
+HTML\vi_Agent_GetName.html
+HTML\vi_Agent_GetNames.html
+HTML\vi_Agent_GetPersonalDataFolder.html
+HTML\vi_Agent_GetTransparent.html
+HTML\vi_Agent_GetVersionInfo.html
+HTML\vi_Agent_GetVisible.html
+HTML\vi_Agent_Insert.html
+HTML\vi_Agent_LogError.html
+HTML\vi_Agent_Move.html
+HTML\vi_Agent_ReceiveMessage.html
+HTML\vi_Agent_Remove.html
+HTML\vi_Agent_SendMessage.html
+HTML\vi_Agent_SendResponseMessage.html
+HTML\vi_Agent_SendSelfMessage.html
+HTML\vi_Agent_SetDimensions.html
+HTML\vi_Agent_SetFPColor.html
+HTML\vi_Agent_SetVersionInfo.html
+HTML\vi_Agent_Show.html
+HTML\vi_Agent_Startup.html
+HTML\vi_Application_Create.html
+HTML\vi_Application_Destroy.html
+HTML\vi_Application_GetAppFolder.html
+HTML\vi_Application_GetCommandLineArguments.html
+HTML\vi_Application_GetLoggedErrors.html
+HTML\vi_Application_GetName.html
+HTML\vi_Application_GetTopLevelPath.html
+HTML\vi_Application_LogError.html
+HTML\vi_Application_ShowConsole.html
+HTML\vi_Application_ShowObjectBrowser.html
+HTML\css\default.css
+HTML\image\Agent_GetNames.png
+HTML\image\Agent_GetPersonalDataFolder.png
+HTML\image\Agent_GetVisible.png
+HTML\image\Agent_Insert.png
+HTML\image\Agent_LogError.png
+HTML\image\Agent_ReceiveMessage.png
+HTML\image\Agent_Remove.png
+HTML\image\Agent_SendMessage.png
+HTML\image\Agent_SendResponseMessage.png
+HTML\image\Agent_SendSelfMessage.png
+HTML\image\Agent_SetVersionInfo.png
+HTML\image\Agent_Show.png
+HTML\image\Agent_Startup.png
+HTML\image\Application_Create.png
+HTML\image\Application_Destroy.png
+HTML\image\Application_ShowConsole.png
+HTML\image\Application_ShowObjectBrowser.png
+HTML\image\MRU_Create.png
+HTML\image\MRU_Destroy.png
+HTML\image\MRU_GetMRULIst.png
+HTML\image\MRU_UpdateMRUList.png
+HTML\image\tctl_ARR_STR.png
+HTML\image\tctl_BOOL.png
+HTML\image\tctl_CLUST2(TD2).png
+HTML\image\tctl_ENUM(TD1).png
+HTML\image\tctl_ERR.png
+HTML\image\tctl_I32.png
+HTML\image\tctl_PATH.png
+HTML\image\tctl_REF(TD3).png
+HTML\image\tctl_REF(TD3)_001.png
+HTML\image\tctl_REF.png
+HTML\image\tctl_STR.png
+HTML\image\tctl_U32.png
+HTML\image\tind_ARR_STR.png
+HTML\image\tind_BOOL.png
+HTML\image\tind_ERR.png
+HTML\image\tind_I32.png
+HTML\image\tind_PATH.png
+HTML\image\tind_REF(TD3).png
+HTML\image\tind_REF(TD3)_001.png
+HTML\image\tind_REF.png
+HTML\image\tind_STR.png
+

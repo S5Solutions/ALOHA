@@ -1,0 +1,20 @@
+[Header]
+Name	Test Script
+Description	Hardcoded name for testing
+
+[Steps]
+' Log in as user with privilege
+:USER:LOGIN Craig/1234
+Wait 1
+:GUI:SHOW Information  
+WaitDlg 1 second
+:GUI:SHOW ManualControl  
+Wait 0.5 sec
+:GUI:SHOW Information  
+WaitDlg 2 s
+:GUI:SHOW ManualControl  
+Wait 100 ms
+' Log out
+:USER:LOGOUT
+:GUI:POPUP "Test Complete" "Test Program Complete" MB_OK
+

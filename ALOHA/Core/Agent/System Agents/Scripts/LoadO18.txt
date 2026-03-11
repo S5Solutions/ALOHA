@@ -1,0 +1,13 @@
+[Header]
+Name	Load O-18
+Description	Load O-18 water cycle
+
+[Steps]
+' Switch to the Run Target view
+:GUI:SHOW Screen_LoadO-18
+' Close all valves, turn off pumps
+:VALVE:CLOSE ALL
+:PUMP:OFF 1
+:PUMP:OFF 2
+WaitDlg 10
+END

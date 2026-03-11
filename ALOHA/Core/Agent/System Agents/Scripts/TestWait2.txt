@@ -1,0 +1,11 @@
+[Header]
+Name	Test Wait 2
+Description	Test various waiting modes
+
+[Steps]
+Wait 5
+WaitDlg 5
+WaitDialog 5
+:GUI:POPUP Finished "Program is done" MB_OK
+
+Done

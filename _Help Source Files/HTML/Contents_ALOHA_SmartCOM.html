@@ -1,0 +1,330 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+<titlesmartcom =""></titlesmartcom>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<meta http-equiv="Content-Style-Type" content="text/css">
+<link rel="stylesheet" type="text/css" href="css/default.css">
+<title>SmartCOM</title></head>
+<body>
+<div>
+<h1><img style="width: 250px; height: 49px;" alt="ALOHA Logo" src="image/ALOHA/ALOHA_sm.PNG"></h1>
+<h1></h1>
+<h1>SmartCOM</h1>
+SmartCOM is the command/response message protocol used in ALOHA. It is
+the system used for all the messages between <a href="Contents_ALOHA_Agent.html">Agents</a> in the
+ALOHA
+framework.<br>
+<br>
+It is:<br>
+<ol>
+<li>Human readable</li>
+<li>Machine parsable</li>
+<li>Broadcast/Subscription Based</li>
+<li>Fully Qualified</li>
+<li>Data Inclusive</li>
+<li>Platform Independent</li>
+<li>Loosely Typed</li>
+</ol>
+<h3>Human Readable</h3>
+One of the major benefits of SmartCOM is
+that is is easily human readable. This means that the
+messages are in
+plain text and are immediately relevant to their functionality, as
+opposed to binary which must be decoded before being obvious.<br>
+<br>
+<h3>Machine Parsable</h3>
+While SmartCOM is easily human readable, it is also easily machine
+parsable. The protocol includes several rules that, when
+followed, greatly enhance the ability for other applications, not just
+the Agents in this Application, to easily communicate.
+This is similar to having an established protocol
+for communicating audio and visual information across an Internet
+connection such as HTML, or HTTP.<br>
+<br>
+<h3>Broadcast/Subscription Based</h3>
+The SmartCOM bus is a broadcast bus. Every message on the bus
+is sent to every Agent. Any Agent that is interested in a
+message should subscribe to it. Subscribing is done by creating an
+entry for that
+message into the Agent's message handler case structure. If the Agent
+is not interested in the message, it can be&nbsp;ignored by not
+having
+a case to handle it. The Default case collects and disregards any
+ignored messages.<br>
+<h3>Fully Qualified</h3>
+Messages on the SmartCOM bus should be (but are not required to be)
+fully qualified as to the target of their functionality.
+Messages that contain a target Agent's name are considered
+"directed" messages, even though they are still broadcast.
+Any Message sent to an Agent is done so by prepending the
+destination Agent's name to the message. Once it arrives, it
+will be specially marked by ALOHA as a message to "This" within
+the&nbsp;Agent to aid in
+processing.<br>
+<br>
+<h3>Data Inclusive</h3>
+SmartCOM is primarily a control bus, but it can also contain data.
+Care should be taken to only include the data necessary to
+perform the commands and operations necessary. You do not want to
+saturate the bus
+with every piece of data acquired in the system. Where large
+amounts of data need to be shared, create a secondary data transfer
+mechanism to keep the bus a clear as possible, such as&nbsp;Network
+Shared Variables, Network Streams, Named
+Queues, or VIGs.<br>
+<br>
+<h3>Platform Independent</h3>
+Because SmartCOM is rendered as plain text, it can easily bridge the
+gap between platforms, regardless of the Operating System, programming
+language, bit width of the CPU/bus, or byte ordering.<br>
+<br>
+<h3>Loosely Typed</h3>
+Since SmartCOM is text-based, data included in the message is
+very loosely typed. The programmer can use any desired data
+structure&nbsp;to internally represent the values passed.<br>
+<br>
+<h1>SmartCOM Syntax</h1>
+<h3>Grammar</h3>
+This is an EBNF representation of SmartCOM:<br>
+<br>
+<table style="text-align: left; font-family: monospace; width: 500px;" border="0" cellpadding="2" cellspacing="2">
+<tbody>
+<tr>
+<td><br>
+message&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+=&nbsp;&nbsp;&nbsp; core [ whitespace arguments ].<br>
+whitespace&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+=&nbsp;&nbsp;&nbsp; "' '"+;<br>
+core&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+=&nbsp;&nbsp;&nbsp; system_command | query | command;<br>
+system_command&nbsp;&nbsp; =&nbsp;&nbsp;&nbsp;
+"*IDN?" | "*RST" | "...";<br>
+query&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+=&nbsp;&nbsp;&nbsp; command "?";<br>
+command&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+=&nbsp;&nbsp;&nbsp; ( alias | name ) "." identifier [ ( "."
+<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+&nbsp; identifier )*];<br>
+alias&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+=&nbsp;&nbsp;&nbsp; identifier;<br>
+name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+=&nbsp;&nbsp;&nbsp; identifier;<br>
+identifier&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+=&nbsp;&nbsp;&nbsp; ( letter | number | '_' )*;<br>
+parameters&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+=&nbsp;&nbsp;&nbsp; [ ( whitespace argument )* ];<br>
+parameter&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+=&nbsp;&nbsp;&nbsp; ( quote ( letter | number |<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+&nbsp; safe_punctuation | whitespace )* quote ) | <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+&nbsp; ( letter | number | safe_punctuation )*;<br>
+quote&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+=&nbsp;&nbsp;&nbsp; '"';<br>
+safe_punctuation =&nbsp;&nbsp;&nbsp; "`" | "~" | "!" | "@"
+| "#" | "$" | "%" |<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+&nbsp; "^" | "&amp;" | "*" | "(" | ")" | "-" | "=" |<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+&nbsp; "_" | "+" | "[" | "]" | "{" | "}" | "\" | <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+&nbsp; "|" | ";" | ":" | "," | "." | "/" | "&lt;" |
+&nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+&nbsp; "&gt;" | "?";<br>
+<br>
+<br>
+</td>
+</tr>
+</tbody>
+</table>
+&nbsp;&#8220;EBNF&#8221; is short for &#8220;Extended Backus-Naur Form&#8221; described at <a href="http://en.wikipedia.org/wiki/Extended_Backus-Naur_Form" target="_blank"><span style="text-decoration: underline;">WikiPedia</span>
+</a><br>
+<br>
+A&nbsp;SmartCOM Message is either a Command, a Query, or a
+Response. A Query is just like a Command or Response, but its
+message core is followed by a question mark, just like
+a SCPI query.<br>
+A SmartCOM Message can have 0 or more parameters, separated by
+whitespace. Any parameter that itself contains spaces should
+be surrounded in double quotes. Parameters containing (double)
+quotes
+are not supported.<br>
+<br>
+<h2>Syntax Railroad Diagrams</h2>
+<br>
+<img style="width: 364px; height: 223px;" alt="Core" src="image/SmartCOM/core.png"><br>
+<img style="width: 230px; height: 192px;" alt="System Command" src="image/SmartCOM/system_command.png"><br>
+<img style="width: 308px; height: 85px;" alt="Query" src="image/SmartCOM/query.png"><br>
+<img style="width: 1077px; height: 227px;" alt="Command" src="image/SmartCOM/command.png"><br>
+<img style="width: 664px; height: 132px;" alt="Message" src="image/SmartCOM/message.png"><br>
+<img style="width: 664px; height: 201px;" alt="Arguments" src="image/SmartCOM/arguments.png"><br>
+<img style="width: 240px; height: 142px;" alt="Whitespace" src="image/SmartCOM/whitespace.png"><br>
+<img style="width: 727px; height: 544px;" alt="Argument" src="image/SmartCOM/argument.png"><br>
+<br>
+<br>
+<br>
+<h3>Command/Response</h3>
+Every&nbsp;SmartCOM Command or Query should have a Response.
+&nbsp;There are few exceptions to this rule, but they are special
+cases
+and are not covered here. The Response to a Command should include as
+its first parameter an
+indication of the success of the Command (i.e. "OK" if
+successful or "ERROR" if the Command could not be accomplished).
+&nbsp;<br>
+A Response to a Query should include the value(s) being queried,
+machine-readable instructions on how to retrieve the data, or a success
+code indicating whether the Query could or could not be accomplished.<br>
+<h3>Standard Response Codes</h3>
+SmartCOM defines 2 standard response codes for Commands and Queries.<br>
+<ul>
+<li><span style="font-weight: bold;">OK</span>
+- indicates the Command was successful, or that the
+Query succeeded and placed its data in the alternative data storage.</li>
+<li><span style="font-weight: bold;">ERROR</span>
+- indicates the Command or Query could not succeed.
+&nbsp;The next parameter in the message should contain information
+on why the error occurred and/or why the desired operation could not be
+completed.</li>
+</ul>
+These response codes should always be sent as the first parameter of a
+Response message. Additional parameters are recommended that
+indicate further information about the success or the operation
+performed. &nbsp;These values are mainly desired for tracing,
+debugging, and generally understanding what happened.<br>
+<br>
+See <a href="HTML/vi_Agent_SendResponseMessage.html">Agent_SendResponseMessage</a>
+for more information.
+<h3>Good Examples</h3>
+<br>
+<table style="text-align: left; width: 850px;" border="1" cellpadding="2" cellspacing="2">
+<tbody>
+<tr>
+<th style="font-weight: bold; width: 130px;">Command</th>
+<th style="font-weight: bold; width: 230px;">Response</th>
+<th style="font-weight: bold; width: 460px;">Description/Reason</th>
+</tr>
+<tr>
+<td style="width: 130px;">PS.Output True</td>
+<td style="width: 230px;">PS.Output OK</td>
+<td style="width: 460px;">"PS" indicates the target
+Agent and precedes the
+message.<br>
+"Output" command used to enable/disable the power supply's main output
+relay.<br>
+"True" tells the power supply to enable the main output relay.<br>
+Response matches command verbatim.<br>
+Response includes standard response code.</td>
+</tr>
+<tr>
+<td style="width: 130px;">PS.Volts?</td>
+<td style="width: 230px;">PS.Volts 27.9947</td>
+<td style="width: 460px;">"PS" indicates the target
+Agent and precedes the
+message.<br>
+"Volts" query used to measure the output voltage drive.<br>
+Question mark finishes off the core command and indicates that this is
+a Query.<br>
+Response matches query verbatim, less the question mark.<br>
+Response includes measurement.</td>
+</tr>
+<tr>
+<td style="width: 130px;">PS.CurrentLimit 500</td>
+<td style="width: 230px;">PS.CurrentLimit ERROR "Out
+of range"<br>
+<br>
+or<br>
+<br>
+PS.CurrentLimit OK</td>
+<td style="width: 460px;">"PS" indicates the target
+Agent and precedes the
+message.<br>
+"CurrentLimit" command used to set maximum current flow.<br>
+Response matches command verbatim.<br>
+Response includes standard response code and reason for the error</td>
+</tr>
+</tbody>
+</table>
+<span style="font-weight: bold;"></span>
+<h3>Bad Examples</h3>
+<table style="text-align: left; width: 850px;" border="1" cellpadding="2" cellspacing="2">
+<tbody>
+<tr>
+<th style="font-weight: bold; width: 130px;">Command</th>
+<th style="font-weight: bold; width: 230px;">Response</th>
+<th style="font-weight: bold; width: 460px;">Description/Reason</th>
+</tr>
+<tr>
+<td style="width: 130px;">PS Output True</td>
+<td style="width: 230px;"><br>
+</td>
+<td style="width: 460px;">Space between "PS" and
+"Output" - this will not be
+recognized by any Agents, much less the target Agent.</td>
+</tr>
+<tr>
+<td style="width: 130px;">PS.ReadVolts ?</td>
+<td style="width: 230px;"><br>
+</td>
+<td style="width: 460px;">Question mark should
+immediately follow the query, not
+be separated by whitespace. &nbsp;This will cause the question mark
+to look like a parameter and the message to look like a command.<br>
+</td>
+</tr>
+<tr>
+<td style="width: 130px;">PS.CurrentLimit 500</td>
+<td style="width: 230px;">PS.CurrentLimited</td>
+<td style="width: 460px;">Response should match
+command verbatim.<br>
+Response should also include status code ("OK" or "ERROR")</td>
+</tr>
+<tr>
+<td style="width: 130px;">Power Supply.Limit?</td>
+<td style="width: 230px;">&nbsp;</td>
+<td style="width: 460px;">Target Agent Name cannot
+include spaces.
+&nbsp;("Power Supply" is not a valid Agent name.)</td>
+</tr>
+<tr>
+<td style="width: 130px;">PS.Config 1,True,500</td>
+<td style="width: 230px;">&nbsp;</td>
+<td style="width: 460px;">Arguments should be
+separated by spaces, not commas</td>
+</tr>
+<tr>
+<td style="width: 130px;">PS.Config 1 ,, 500</td>
+<td style="width: 230px;">&nbsp;</td>
+<td style="width: 460px;">VB-style optional
+parameters not supported</td>
+</tr>
+<tr>
+<td style="width: 130px;">*PS.OPC?</td>
+<td style="width: 230px;">&nbsp;</td>
+<td style="width: 460px;">Leading asterisk reserved
+for ALOHA-specific system
+commands</td>
+</tr>
+<tr>
+<td style="width: 130px;">PS.Output.Enable</td>
+<td style="width: 230px;">&nbsp;</td>
+<td style="width: 460px;">Do not include values in
+the root command, pass it as a
+parameter</td>
+</tr>
+</tbody>
+</table>
+<span style="font-weight: bold;"></span>
+<h3><br></h3>Support for ALOHA is available the S5Solutions <a href="http://www.s5solutions.com/aloha.html">website</a>.<br><hr style="width: 100%; height: 2px;"><a href="http://s5solutions.com/"><img style="border: 0px solid ; width: 200px; height: 35px;" alt="S5 Logo" src="image/ALOHA/S5LogoName_sm.png"></a>
+<p>© 2014 S5 Solutions, Inc. All rights reserved.</p>
+</div>
+</body></html>

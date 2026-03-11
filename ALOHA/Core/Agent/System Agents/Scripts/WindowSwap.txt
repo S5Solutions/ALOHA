@@ -1,0 +1,9 @@
+[Header]
+Name	Test Script
+Description	Hardcoded name for testing
+
+[Steps]
+:GUI:SHOW Information  
+:GUI:SHOW ManualControl  
+:GUI:SHOW Information  
+:GUI:SHOW ManualControl  

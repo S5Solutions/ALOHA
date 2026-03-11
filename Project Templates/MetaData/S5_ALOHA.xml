@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='windows-1252' standalone='yes'?>
+<MetaData>
+<ProjectTemplate>
+  <Title localize="yes">ALOHA Application</Title>
+  <Description localize="yes">This Template contains a simple ALOHA Application with a single template Agent.  *** IMPORTANT: Do not enter anything for the File Name Prefix (Optional) entry in the Create Project window, or your new ALOHA App will not work right.)</Description>
+  <Filters localize="yes">Templates:Desktop</Filters>
+  <Keywords localize="yes">ALOHA</Keywords>
+  <LocationPath>ALOHA/Basic</LocationPath>
+  <ProjectPath>ALOHA Basic.lvproj</ProjectPath>   
+  <ListboxImagePath>ALOHA Basic.png</ListboxImagePath>
+  <DocumentationPath></DocumentationPath>   
+</ProjectTemplate>
+</MetaData>

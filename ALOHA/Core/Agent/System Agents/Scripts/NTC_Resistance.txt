@@ -1,0 +1,57 @@
+[Header]
+Name	Wait On Pressure Test
+Description	Wait for pressure threshold
+
+[Variables]
+RdsL0
+RdsL1
+RdsL2
+RdsH0
+RdsH1
+RdsH2
+
+[Arguments]
+Low_GateSource_Short_Board
+Low_GateSource_Short_DIO
+High_GateSource_Short_Board
+High_GateSource_Short_DIO
+Low_Rds0
+Low_Rds1
+Low_Rds2
+
+[Steps]
+ON ERROR CONTINUE
+ON TIMEOUT ERROR|CONTINUE|Cleanup
+ON MISSINGVALUE ERROR|EXIT|CONTINUE|WARNING
+
+Setup:
+	PSU.VDC 15
+	PSU.CurrentLimit 0.1
+
+Low-Side Test:
+	Relays.Close %Low_GateSource_Short_Baord% %Low_GateSource_Short_DIO% 
+	Relays.Close %High_GateSource_Short_Board% %High_GateSource_Short_DIO% 
+	PSU.On
+	#1 PSU.Meas? %1>RDS_LOW_PSU_VDC% %2>RDS_LOW_PSU_Amps%  @5
+	RM1.Meas? %Low_Rds0% %>RdsL0% @5
+	RM1.Meas? %Low_Rds1% %>RdsL1% @5
+	RM1.Meas? %Low_Rds2% %>RdsL2% @5
+	PSU.Off
+	#1 Relays.Open %Low_GateSource_Short_Board% %Low_GateSource_Short_DIO% 
+	Relays.Open %High_GateSource_Short_Board% %High_GateSource_Short_DIO% 
+
+Cleanup:
+	PSU.VDC 0
+	PSU.CurrentLimit 0
+	#1 Relays.OpenAll
+	Exit
+
+Error:
+	POPUP "It died"
+	PSU.VDC 0
+	PSU.CurrentLimit 0
+	Exit
+
+CALL NTC_Resistance 5 _ 5 1 "(@101)" "(@102)" "(@103)"
+CALL NTC_Resistance Low_GateSource_Short_Board=5 Low_GateSource_Short_DIO=0 ...
+RETURN [arguments]

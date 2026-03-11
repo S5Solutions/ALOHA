@@ -1,0 +1,7 @@
+[Header]
+Name	Load O-16
+Description	Load O-16 water cycle
+
+[Steps]
+' Switch to the Run Target view
+:GUI:SHOW Screen_LoadO-16

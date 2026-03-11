@@ -1,0 +1,18 @@
+[Header]
+Name	Test Wait
+Description	Test various waiting modes
+
+[Steps]
+CONST iMyValue 8
+' Switch to the Run Target view
+Prompt "Waiting..." "...for you to press OK"
+Wait iMyValue
+:GUI:SHOW Screen_LoadO-16
+Wait iSlowValve
+:GUI:SHOW Information
+WaitDlg iFastValve
+:GUI:SHOW Screen_LoadO-16
+WaitDialog 3
+:GUI:SHOW Information
+Prompt "Waiting..." "...for you to press OK"
+:GUI:SHOW Screen_LoadO-16

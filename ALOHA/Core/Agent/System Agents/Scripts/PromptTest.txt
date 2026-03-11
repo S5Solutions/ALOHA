@@ -1,0 +1,11 @@
+[Header]
+Name	Prompt Test
+Description	Test prompt dialogs
+
+[Steps]
+' Prompt the user several times with the PROMPT command
+PROMPT "Title" "Message"
+PROMPT "Action" "Do something"
+PROMPT "Action" "Do something else"
+PROMPT "Action" "Stop doing something"
+PROMPT "Status" "Process has completed"

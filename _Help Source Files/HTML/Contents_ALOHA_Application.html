@@ -1,0 +1,316 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><title>ALOHA Application</title>
+
+<meta content="text/html; charset=ISO-8859-1" http-equiv="Content-Type">
+<meta content="text/css" http-equiv="Content-Style-Type">
+<link href="css/default.css" type="text/css" rel="stylesheet">
+</head>
+<body>
+<div>
+<h1><img style="width: 250px; height: 49px;" alt="ALOHA Logo" src="image/ALOHA/ALOHA_sm.PNG"><br>
+</h1>
+<h1><br>
+</h1>
+<h1>Application</h1>
+An Application is the main VI for the program. It is the container for
+the various <a href="Contents_ALOHA_Agent.html">Agents</a>
+that give functionality to the program.<br><br>The Application is a single
+VI, which looks and behaves much like an Agent. It is the root Agent.
+It is part of the SmartCOM message system; it can send and receive
+messages just like any Agent. But it is also responsible for creating
+the program and shutting it down, so it has a few extra VI calls.
+<p style="text-align: left;">Here is
+an&nbsp;Application VI from the ALOHA GUI example:</p>
+<h3>GUI Main Front Panel</h3>
+<p style="text-align: left;"><img style="width: 861px; height: 560px;" alt="GUI Main Front Panel" src="image/ALOHA/GUIMainFP.png"></p>
+<h3>GUI Main Block Diagram</h3>
+<p style="text-align: left;"><img style="width: 1171px; height: 932px;" alt="GUI Main Block Diagram" src="image/ALOHA/GUIMainBD.png"></p>
+<p style="text-align: left;">In addition to the
+Application VI, a configuration file &lt;App&gt;.INI is
+required to tell the Application how to run. The file has one main
+section called "ALOHA" which contains the necessary parameters.</p>
+<p style="text-align: left;"></p>
+<table style="text-align: left; width: 300px;" border="1" cellpadding="2" cellspacing="2">
+<tbody>
+<tr>
+<td><span style="font-weight: bold;">GUI
+Main.ini</span></td>
+</tr>
+<tr>
+<td><span style="font-family: monospace;">[ALOHA]</span><br style="font-family: monospace;">
+<span style="font-family: monospace;">Load = "TRUE"</span><br style="font-family: monospace;">
+<span style="font-family: monospace;">Save = "FALSE"</span><br style="font-family: monospace;">
+<span style="font-family: monospace;">VI = "GUI
+Main.vi"</span><br style="font-family: monospace;">
+<span style="font-family: monospace;">Visible =
+"FALSE"</span><br style="font-family: monospace;">
+<span style="font-family: monospace;">Floating =
+"TRUE"</span><br style="font-family: monospace;">
+<span style="font-family: monospace;">SubPanel Dim =
+"13,256,901,639"</span><br style="font-family: monospace;">
+<span style="font-family: monospace;">Floating Dim =
+"13,256,901,639"</span><br style="font-family: monospace;">
+<span style="font-family: monospace;">Subfolder =
+"Agents"</span><br style="font-family: monospace;">
+<span style="font-family: monospace;">Aliases = ""</span><br style="font-family: monospace;">
+<span style="font-family: monospace;">PanelColor =
+"11121611"</span><br style="font-family: monospace;">
+<span style="font-family: monospace;">LoadOrder = ""</span><br style="font-family: monospace;">
+<span style="font-family: monospace;">IgnoreCRC? =
+"TRUE"</span><br style="font-family: monospace;">
+<span style="font-family: monospace;">Transparent =
+"FALSE"</span></td>
+</tr>
+</tbody>
+</table>
+<p style="text-align: left;">The most important item to
+note is "Subfolder". The Subfolder specifies where to look for the
+Agents that the Application will load. Each Agent must have an INI file
+just like this. The settings in these files control the startup process
+of the Application. ALOHA traverses into the Subfolder and one by one
+opens the INI files, launching the corresponding Agent VIs specified.<br>
+</p>
+<p style="text-align: left;"><span style="font-weight: bold;">NOTE</span>: There are many
+hidden subpanels on the front panel of the Application VI and Agent
+VI's. These are used as containers for sub-Agents that are inserted
+into the containing Application/Agent. You cannot see them on the
+examples because they are transparent, sized very small, and hidden off
+on the left side of the front panel. If they are not present, ALOHA
+will not be able to load embedded (docked) Agents. To ensure they and
+all the other elements of an Application and Agent are in place, use
+the templates provided rather than trying to recreate them from scratch.</p>
+<p style="text-align: left;"></p><hr style="width: 100%; height: 2px;"><h1>System Agents
+</h1>There are several system Agents that are built in as part of an ALOHA
+Application.<br>
+<ol>
+<li><a href="#Console">Console</a></li>
+<li><a href="#Object_Browser">Object Browser</a></li>
+<li><a href="#ALOHA_Agent">ALOHA Agent</a></li><li><a href="#SmartCOM_Server">SmartCOM Server</a></li>
+</ol>
+These Agents exist in the Agent class in a subfolder called System
+Agents.<br>
+<h2><a name="Console"></a>Console</h2>
+<img style="width: 842px; height: 425px;" alt="Console Agent" src="image/ALOHA/Console.png"><br>
+<br>
+<h2><a name="Object_Browser"></a>Object Browser</h2>
+<img style="width: 1015px; height: 752px;" alt="Object Browser" src="image/ALOHA/ObjectBrowser.png"><br>
+<br>
+<h2><a name="ALOHA_Agent"></a>ALOHA Agent</h2>
+The ALOHA Agent is present but hidden in the background of every ALOHA
+Application. It's purpose is to handle a variety of system messages. It
+handles messages such as "Version?", which reports the ALOHA version.<br>
+<br>
+<table style="text-align: left; width: 572px;" border="1" cellpadding="2" cellspacing="2">
+<tbody>
+<tr>
+<td style="font-weight: bold; width: 172px;">Message</td>
+<td style="font-weight: bold; width: 376px;">Description</td>
+</tr>
+<tr>
+<td style="width: 172px;">?<br>
+About<br>
+Help<br>
+Info<br>
+ALOHA.?<br>
+ALOHA.About<br>
+ALOHA.Help<br>
+ALOHA.Info</td>
+<td style="width: 376px;">Brings up the <a href="#ALOHA_Information_Dialog">ALOHA Information dialog</a>,
+which shows the version of ALOHA and a manifest of all of the running
+Agents, with versions and descriptions of each</td>
+</tr>
+<tr>
+<td style="width: 172px;">Ver?<br>
+Version?<br>
+ALOHA.Ver?<br>
+ALOHA.Version?</td>
+<td style="width: 376px;">Responds with a <a href="Contents_ALOHA_SmartCOM.html">SmartCOM</a>
+message with the ALOHA version.</td>
+</tr>
+<tr>
+<td style="width: 172px;">ALOHA.Console<br>
+ALOHA.ShowConsole</td>
+<td style="width: 376px;">Opens the <a href="#Console">Console</a></td>
+</tr>
+<tr>
+<td style="width: 172px;">ALOHA.Browser<br>
+ALOHA.ObjectBrowser<br>
+ALOHA.ShowBrowser<br>
+ALOHA.ShowObjectBrowser</td>
+<td style="width: 376px;">Opens the <a href="#Object_Browser">Object Browser</a></td>
+</tr>
+</tbody>
+</table>
+<br>
+<h2><a name="ALOHA_Information_Dialog"></a>ALOHA
+Information Dialog</h2>
+<img style="width: 775px; height: 642px;" alt="ALOHA Information" src="image/ALOHA/ALOHAInformationDialog.png"><br><br><h2><a name="SmartCOM_Server"></a>SmartCOM Server</h2>The
+SmartCOM Server extends SmartCOM from an internal ALOHA message system
+out to TCP/IP. This makes it capable to bridging to other applications
+and to other computers on the network. <br><br>The SmartCOM server
+implements a TCP/IP server. It is possible to use it as a model to
+create the Serial Bridge Agent shown in the diagram below. This would
+allow the SmartCOM messages to connect to simpler devices that can only
+talk serial, such as an embedded processor. The SmartCOM messages are
+just text strings, so they can pass easily between different systems.<br><img style="width: 800px; height: 365px;" alt="SmartCOM Server" src="image/SmartCOM/SmartCOM_Extending.png"><br>
+<h1></h1><hr style="width: 100%; height: 2px;"><h1>System Messages</h1>
+There are a number of system-level messages the ALOHA provides for each
+Agent and for the system. These are messages that are handled
+automatically by each Agent; you do not need to write any code to
+implement them. <br>
+<br>
+These are undirected messages, so all Agents will respond. For example,
+if the system message "*IDN?" is issued, the ALOHA Agent
+responds&nbsp;"*IDN ALOHA". All other Agents respond similarly.<br>
+<br>
+<br>
+<table style="text-align: left; width: 806px;" border="1" cellpadding="2" cellspacing="2">
+<tbody>
+<tr>
+<td style="font-weight: bold; width: 269px;">Message</td>
+<td style="font-weight: bold; width: 515px;">Description</td>
+</tr>
+<tr>
+<td style="width: 269px;">*IDN?</td>
+<td style="width: 515px;">Reports the name of each
+Agent</td>
+</tr>
+<tr>
+<td style="width: 269px;">*MSGS?</td>
+<td style="width: 515px;">Reports all of the
+messages handled by each Agent</td>
+</tr>
+<tr>
+<td style="width: 269px;">&lt;Agent&gt;.MSGS?</td>
+<td style="width: 515px;">Reports all of the
+messages handled by the Agent specified</td>
+</tr>
+<tr>
+<td style="width: 269px;">*ALIAS?<br>
+*ALIASES?</td>
+<td style="width: 515px;">Reports the alias names of
+each Agent</td>
+</tr>
+<tr>
+<td style="width: 269px;">&lt;Agent&gt;.Alias?<br>
+&lt;Agent&gt;.Aliases?<br>
+</td>
+<td style="width: 515px;">Reports the alias names
+for the Agent specified</td>
+</tr>
+<tr>
+<td style="width: 269px;">&lt;Agent&gt;.Alias<br>
+&lt;Agent&gt;.Aliases</td>
+<td style="width: 515px;">Sets the Alias(es) for the
+Agent specified<br>
+Syntax: &lt;Agent&gt;.Alias &lt;Alias1&gt;
+[&lt;Alias2&gt; ...]<br>
+NOTE: You cannot use an Alias as the Agent name, you must use the
+Agent's true name to set an alias. Calling this function erases any
+previous alias.</td>
+</tr>
+<tr>
+<td style="width: 269px;">*NAMES?</td>
+<td style="width: 515px;">Reports the name of each
+Agent</td>
+</tr>
+<tr>
+<td style="width: 269px;">&lt;Alias&gt;.Name?</td>
+<td style="width: 515px;">Reports the true name of
+an Agent by using any valid Alias</td>
+</tr>
+<tr>
+<td style="width: 269px;">&lt;Agent&gt;.Find</td>
+<td style="width: 515px;">Locates an Agent panel by
+removing it from any subpanel so that it floats. It is then moved to
+0,50 of the main screen and forced to be visible. It also moves it to
+the top of all windows. If you ever lose an Agent, this can be a
+helpful way to find it. This is most often needed because of
+inadvertent or erroneous changes to the INI file.</td>
+</tr>
+<tr>
+<td style="width: 269px;">&lt;Agent&gt;.Visible
+&lt;T&gt;/&lt;F&gt;</td>
+<td style="width: 515px;">Make the specified Agent
+visible or invisible with a boolean parameter</td>
+</tr>
+<tr>
+<td style="width: 269px;">&lt;Agent&gt;.Show</td>
+<td style="width: 515px;">Show the specified Agent</td>
+</tr>
+<tr>
+<td style="width: 269px;">&lt;Agent&gt;.Hide</td>
+<td style="width: 515px;">Hide the specified Agent</td>
+</tr>
+<tr>
+<td style="width: 269px;">&lt;Agent&gt;.Background
+&lt;color&gt;<br>
+&lt;Agent&gt;.BG &lt;color&gt;<br>
+&lt;Agent&gt;.BGColor &lt;color&gt;</td>
+<td style="width: 515px;">Sets the background color
+of the front panel of the specified Agent</td>
+</tr>
+<tr>
+<td style="width: 269px;">&lt;Agent&gt;.ShowBD</td>
+<td style="width: 515px;">Shows the block diagram of
+the specified Agent. This is helpful for debugging. Once the block
+diagram is open, you can abort the VI, make changes, and start it
+running again. You can also set breakpoints and probes.</td>
+</tr>
+<tr>
+<td style="width: 269px;">&lt;Agent&gt;.Insert</td>
+<td style="width: 515px;">Inserts / docks the
+specified Agent into its parent container</td>
+</tr>
+<tr>
+<td style="width: 269px;">&lt;Agent&gt;.Remove</td>
+<td style="width: 515px;">Removed / undocks the
+specified Agent from its parent and makes it into a floating window</td>
+</tr>
+<tr>
+<td style="width: 269px;">&lt;Agent&gt;.Control?
+&lt;control name&gt;<br>
+&lt;Agent&gt;.Ctl? &lt;control name&gt;<br>
+&lt;Agent&gt;.Ctrl? &lt;control name&gt;</td>
+<td style="width: 515px;">Returns the value of the
+specified Control from the front panel of the specified Agent</td>
+</tr>
+<tr>
+<td style="width: 269px;">&lt;Agent&gt;.Control
+&lt;control name&gt; &lt;value&gt;<br>
+&lt;Agent&gt;.Ctl &lt;control name&gt;
+&lt;value&gt;<br>
+&lt;Agent&gt;.Ctrl &lt;control
+name&gt;&nbsp;&lt;value&gt;</td>
+<td style="width: 515px;">Sets the value of the
+specified Control on the front panel of the specified Agent to the
+value specified</td>
+</tr>
+<tr>
+<td style="width: 269px;">&lt;Agent&gt;.Attribute?
+&lt;attribute name&gt;<br>
+&lt;Agent&gt;.Attr? &lt;attribute name&gt;<br></td>
+<td style="width: 515px;">Returns the value of the
+specified Attribute of the specified Agent. See the Agent Configuration cluster in the Agent object for the available Attributes.</td>
+</tr>
+<tr>
+<td style="width: 269px;">&lt;Agent&gt;.Attribute
+&lt;attribute name&gt; &lt;value&gt;<br>
+&lt;Agent&gt;.Attr &lt;attribute name&gt;
+&lt;value&gt;<br></td>
+<td style="width: 515px;">Sets the value of the
+specified&nbsp;Attribute  of the specified Agent to the
+value specified.&nbsp; See the Agent Configuration cluster in the Agent object for the available Attributes.</td>
+</tr>
+
+
+
+</tbody>
+</table>
+<br>
+<br>
+<br>
+<hr style="width: 100%; height: 2px;"><a href="http://s5solutions.com"><img style="border: 0px solid ; width: 200px; height: 35px;" alt="S5 Logo" src="image/ALOHA/S5LogoName_sm.png"></a>
+<p>© 2014 S5 Solutions, Inc. All rights reserved.</p>
+</div>
+</body></html>

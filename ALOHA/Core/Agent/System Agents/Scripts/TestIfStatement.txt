@@ -1,0 +1,29 @@
+[Header]
+Name	Test IF Statement
+Description	Test the if statement for controlling flow
+
+[Steps]
+if 3 > 2 Tag3
+if 3 > 1 Tag2
+if 3 > 0 Tag1
+GOTO Done
+':GUI:POPUP "OK Dialog" "my message" MB_YESNOCANCEL
+'wait 2
+'if System.sDlgResult == IDOK Tag1
+'GOTO Tag2
+TAG Tag1
+:GUI:POPUP "OK Dialog" "Tag1" MB_OK
+GOTO Done
+TAG Tag2
+:GUI:POPUP "OK Dialog" "Tag2" MB_OK
+GOTO Done
+TAG Tag3
+:GUI:POPUP "OK Dialog" "Tag3" MB_OK
+GOTO Done
+'comment
+'if System.sDlgResult = IDCANCEL GetResult2
+'if System.sDlgResult = IDYES GetResult3
+'if System.sDlgResult = IDNO GetResult4
+'if System.sDlgResult = ID GetResult4
+
+TAG Done

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<VIHelpeksProject Version="1.1.1">
+
+  <ProjectFiles>
+    <Item Name="Agent" Type="Group">
+      <GroupRule>
+        <Property Name="Source_Paths.PolyVI_Template">.</Property>
+      </GroupRule>
+      <Item Name="GUI" Type="Group">
+        <GroupRule>
+          <Property Name="Source_Paths.PolyVI_Template">.</Property>
+        </GroupRule>
+        <Item Type="File" URL="..\ALOHA\Core\Agent\GUI\Agent_BackgroundTransparent.vi"/>
+        <Item Type="File" URL="..\ALOHA\Core\Agent\GUI\Agent_ConvertBoundsToDimensions.vi"/>
+        <Item Type="File" URL="..\ALOHA\Core\Agent\GUI\Agent_GetDimensions.vi"/>
+        <Item Type="File" URL="..\ALOHA\Core\Agent\GUI\Agent_GetFloating.vi"/>
+        <Item Type="File" URL="..\ALOHA\Core\Agent\GUI\Agent_GetFPColor.vi"/>
+        <Item Type="File" URL="..\ALOHA\Core\Agent\Admin\Agent_GetInfo.vi"/>
+        <Item Type="File" URL="..\ALOHA\Core\Agent\Admin\Agent_GetName.vi"/>
+        <Item Type="File" URL="..\ALOHA\Core\Agent\GUI\Agent_GetTransparent.vi"/>
+        <Item Type="File" URL="..\ALOHA\Core\Agent\Admin\Agent_GetVersionInfo.vi"/>
+        <Item Type="File" URL="..\ALOHA\Core\Agent\Agent_GetVisible.vi"/>
+        <Item Type="File" URL="..\ALOHA\Core\Agent\GUI\Agent_Insert.vi"/>
+        <Item Type="File" URL="..\ALOHA\Core\Agent\GUI\Agent_Move.vi"/>
+        <Item Type="File" URL="..\ALOHA\Core\Agent\GUI\Agent_Remove.vi"/>
+        <Item Type="File" URL="..\ALOHA\Core\Agent\GUI\Agent_SetDimensions.vi"/>
+        <Item Type="File" URL="..\ALOHA\Core\Agent\GUI\Agent_SetFPColor.vi"/>
+        <Item Type="File" URL="..\ALOHA\Core\Agent\GUI\Agent_Show.vi"/>
+      </Item>
+      <Item Type="File" URL="..\ALOHA\Core\Agent\Agent_GetNames.vi"/>
+      <Item Type="File" URL="..\ALOHA\Core\Agent\Agent_GetPersonalDataFolder.vi"/>
+      <Item Type="File" URL="..\ALOHA\Core\Agent\Agent_LogError.vi"/>
+      <Item Type="File" URL="..\ALOHA\Core\Agent\Agent_ReceiveMessage.vi"/>
+      <Item Type="File" URL="..\ALOHA\Core\Agent\Agent_SendMessage.vi"/>
+      <Item Type="File" URL="..\ALOHA\Core\Agent\Agent_SendResponseMessage.vi"/>
+      <Item Type="File" URL="..\ALOHA\Core\Agent\Agent_SendSelfMessage.vi"/>
+      <Item Type="File" URL="..\ALOHA\Core\Agent\Agent_SetVersionInfo.vi"/>
+      <Item Type="File" URL="..\ALOHA\Core\Agent\Agent_Startup.vi"/>
+    </Item>
+    <Item Name="Application" Type="Group">
+      <GroupRule>
+        <Property Name="Source_Paths.PolyVI_Template">.</Property>
+      </GroupRule>
+      <Item Type="File" URL="..\ALOHA\Core\Application\Application_Create.vi"/>
+      <Item Type="File" URL="..\ALOHA\Core\Application\Application_Destroy.vi"/>
+      <Item Type="File" URL="..\ALOHA\Core\Application\Application_GetAppFolder.vi"/>
+      <Item Type="File" URL="..\ALOHA\Core\Application\Application_GetCommandLineArguments.vi"/>
+      <Item Type="File" URL="..\ALOHA\Core\Application\Application_GetLoggedErrors.vi"/>
+      <Item Type="File" URL="..\ALOHA\Core\Application\Application_GetName.vi"/>
+      <Item Type="File" URL="..\ALOHA\Core\Application\Application_GetTopLevelPath.vi"/>
+      <Item Type="File" URL="..\ALOHA\Core\Application\Application_LogError.vi"/>
+      <Item Type="File" URL="..\ALOHA\Core\Application\Application_ShowConsole.vi"/>
+      <Item Type="File" URL="..\ALOHA\Core\Application\Application_ShowObjectBrowser.vi"/>
+    </Item>
+  </ProjectFiles>
+
+  <ProductInfo/>
+
+  <MasterRule>
+    <Property Name="Build_Root_Dir">%temp%\VIHelpeks\output</Property>
+    <Property Name="BuildHelp">Enable</Property>
+    <Property Name="VIDscrMode">Description1</Property>
+    <Property Name="MenuDscrMode">Description</Property>
+    <Property Name="MenuItemIcons">Enable</Property>
+    <Property Name="Ctl_DscrMode">Description</Property>
+    <Property Name="Ctl_ClustMembers">Enable</Property>
+    <Property Name="Ctl_EnumValues">Enable</Property>
+    <Property Name="PVIIDscrMode">None</Property>
+    <Property Name="VIDetailsMode">Description2</Property>
+    <Property Name="ProductInfoMode">Disable</Property>
+    <Property Name="Source_Paths.VI_Template">%project%\VI Helpeks\_Templates\Default\Help Template - VI.html</Property>
+    <Property Name="Source_Paths.Menu_Template">%project%\VI Helpeks\_Templates\Default\Help Template - Menu.html</Property>
+    <Property Name="Source_Paths.PolyVI_Template">%project%\VI Helpeks\_Templates\Default\Help Template - PolyVI.html</Property>
+    <Property Name="Target_Paths.HTML_Dir">.</Property>
+    <Property Name="Target_Paths.Image_Dir">image</Property>
+    <Property Name="Target_Paths.CSS_Dir">css</Property>
+    <Property Name="Target_Paths.JS_Dir">js</Property>
+    <Property Name="Source_Paths.CSS_Files">
+      <Item>%project%\VI Helpeks\_Templates\Default\default.css</Item>
+    </Property>
+    <Property Name="Control_Rules">
+      <Item>
+        <Property Name="CtrlID">error in (no error)</Property>
+        <Property Name="DscrMode">Custom</Property>
+        <Property Name="Description">standard &lt;B&gt;error in&lt;B&gt; cluster</Property>
+        <Property Name="CustomName">error in</Property>
+      </Item>
+      <Item>
+        <Property Name="CtrlID">error in</Property>
+        <Property Name="DscrMode">Custom</Property>
+        <Property Name="Description">standard &lt;B&gt;error in&lt;B&gt; cluster</Property>
+      </Item>
+      <Item>
+        <Property Name="CtrlID">error out</Property>
+        <Property Name="DscrMode">Custom</Property>
+        <Property Name="Description">standard &lt;B&gt;error out&lt;B&gt; cluster</Property>
+      </Item>
+    </Property>
+  </MasterRule>
+
+  <HHP_Generation>
+    <Property Name="HHP_CreateTOC">TRUE</Property>
+    <Property Name="HHP_CreateIDX">TRUE</Property>
+  </HHP_Generation>
+
+</VIHelpeksProject>

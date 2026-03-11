@@ -1,0 +1,22 @@
+[Header]
+Name	Test Dialogs
+Description	Test the various modes of the popup dialog
+
+[Steps]
+:GUI:POPUP "OK Dialog" "my message" MB_OK
+TAG GetResult1
+'Wait 1 s
+if System.sDlgResult = "" GetResult1
+:GUI:POPUP "OK/Cancel Dialog" "my message" MB_OKCANCEL
+TAG GetResult2
+Wait 1 s
+if System.sDlgResult = "" GetResult2
+:GUI:POPUP "Yes/No Dialog" "my message" MB_YESNO
+TAG GetResult3
+Wait 1 s
+if System.sDlgResult = "" GetResult3
+:GUI:POPUP "Yes/No/Cancel Dialog" "my message" MB_YESNOCANCEL
+TAG GetResult4
+Wait 1 s
+if System.sDlgResult = "" GetResult4
+TAG Done
